@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kosso Lionel — Opérateur de Production</title>
+
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0D1B2A;
+  --steel: #1B3A5C;
+  --accent: #E8601C;
+  --accent2: #F4874A;
+  --sand: #F5F1EC;
+  --white: #FFFFFF;
+  --mid: #667080;
+  --line: #D9D2C9;
+  --text: #1A2332;
+  --text-sec: #4A5568;
+  --bg: #FFFFFF;
+  --border: rgba(0,0,0,0.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Trebuchet MS', Trebuchet, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+nav {
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.nav-logo {
+  font-family: 'Trebuchet MS', Trebuchet, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--accent2); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+  letter-spacing: 0.3px;
+}
+.nav-links a:hover { color: var(--accent2); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 80px 40px 72px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.06;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: 100px; bottom: -80px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: var(--steel);
+  opacity: 0.6;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent2);
+  margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: 'Trebuchet MS', Trebuchet, sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 3px;
+  margin-bottom: 32px;
+  letter-spacing: 0.5px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.hero-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+}
+.hero-meta-item svg { opacity: 0.85; flex-shrink: 0; }
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+.hero-cta:hover { background: #d0540f; transform: translateY(-1px); }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  background: var(--steel);
+  display: flex;
+}
+.stat-block {
+  flex: 1;
+  padding: 24px 0;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.stat-block:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Trebuchet MS', Trebuchet, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent2);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.5px;
+}
+
+/* ── GENERIC SECTION ── */
+.section { padding: 64px 40px; max-width: 900px; margin: 0 auto; }
+.section-full { padding: 64px 40px; }
+.section-full .inner { max-width: 900px; margin: 0 auto; }
+.section-alt { background: var(--sand); }
+.section-alt .inner { max-width: 900px; margin: 0 auto; }
+
+.section-title {
+  font-family: 'Trebuchet MS', Trebuchet, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: 32px;
+  display: inline-block;
+}
+
+/* ── COMPÉTENCES GRID ── */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+.comp-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.comp-card:hover {
+  border-color: var(--accent2);
+  box-shadow: 0 2px 12px rgba(232,96,28,0.1);
+}
+.comp-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: #FFF0E8;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.comp-icon svg { width: 18px; height: 18px; }
+.comp-text {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.45;
+  padding-top: 8px;
+}
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 10px; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--line));
+}
+.tl-item { position: relative; margin-bottom: 36px; }
+.tl-dot {
+  position: absolute;
+  left: -24px; top: 7px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--sand);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.tl-inner {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px 24px;
+  transition: box-shadow 0.2s;
+}
+.tl-inner:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.tl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+.tl-role {
+  font-family: 'Trebuchet MS', Trebuchet, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.tl-period {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--steel);
+  padding: 3px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tl-company {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.tl-site {
+  font-size: 12px;
+  color: var(--mid);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.tl-desc {
+  font-size: 13px;
+  color: var(--text-sec);
+  line-height: 1.6;
+}
+
+/* ── TWO COL ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 52px;
+  align-items: start;
+}
+
+/* ── SKILL BARS ── */
+.skill-list { display: flex; flex-direction: column; gap: 18px; }
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.skill-name { font-size: 13.5px; color: var(--text); }
+.skill-pct { font-size: 12px; font-weight: 600; color: var(--accent); }
+.skill-track {
+  height: 5px;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── LANGUES ── */
+.lang-grid { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+.lang-card {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 20px 28px;
+  text-align: center;
+  min-width: 130px;
+}
+.lang-name {
+  font-family: 'Trebuchet MS', Trebuchet, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 5px;
+}
+.lang-level { font-size: 12px; color: var(--accent2); }
+
+/* ── CERTIFICATIONS ── */
+.cert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cert-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cert-icon { color: var(--accent); flex-shrink: 0; }
+.cert-icon svg { width: 20px; height: 20px; }
+.cert-text { font-size: 12.5px; color: var(--text); line-height: 1.4; }
+
+/* ── FORMATIONS ── */
+.edu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.edu-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 20px 22px;
+  transition: box-shadow 0.2s;
+}
+.edu-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+.edu-year {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+.edu-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.edu-school { font-size: 12px; color: var(--mid); font-style: italic; }
+
+/* ── LOISIRS ── */
+.loisir-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+.loisir-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy);
+  padding: 36px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-left .footer-name {
+  font-family: 'Trebuchet MS', Trebuchet, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.footer-left .footer-contact { font-size: 13px; color: rgba(255,255,255,0.5); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--accent2); }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 4px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 52px 20px 48px; }
+  .hero h1 { font-size: 36px; }
+  .stats-bar { flex-wrap: wrap; }
+  .stat-block { flex: 1 1 50%; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .section { padding: 48px 20px; }
+  .section-full { padding: 48px 20px; }
+  .two-col { grid-template-columns: 1fr; gap: 40px; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; align-items: flex-start; padding: 28px 20px; }
+}
+
+@media print {
+  nav, .hero-cta { display: none; }
+  body { font-size: 12px; }
+  .hero { padding: 32px; }
+  .hero h1 { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Kosso <span>Lionel</span></a>
+  <ul class="nav-links">
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#experiences">Expériences</a></li>
+    <li><a href="#skills">Maîtrise</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Opérateur de Production · Industrie Pétrolière</div>
+    <h1>Kosso Lionel</h1>
+    <div class="hero-badge">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      8 ans d'expérience terrain
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.1 1.18 2 2 0 012.1 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+        062 413 301 / 077 059 421
+      </div>
+      <div class="hero-meta-item">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Né le 26/10/1992
+      </div>
+      <div class="hero-meta-item">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        Nationalité Gabonaise
+      </div>
+      <div class="hero-meta-item">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Permis B
+      </div>
+    </div>
+    <a class="hero-cta" href="mailto:kosso.lionel@email.com">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Me contacter
+    </a>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-block">
+    <div class="stat-num">8</div>
+    <div class="stat-label">Ans d'expérience</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">5</div>
+    <div class="stat-label">Employeurs</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">4+</div>
+    <div class="stat-label">Sites pétroliers</div>
+  </div>
+  <div class="stat-block">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Diplômes</div>
+  </div>
+</div>
+
+<!-- COMPÉTENCES -->
+<div id="competences" class="section">
+  <div class="section-title">Domaines de compétences</div>
+  <div class="comp-grid">
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+      </div>
+      <div class="comp-text">Analyses laboratoire terrain</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+      </div>
+      <div class="comp-text">Réglage injections chimiques sur puits</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="comp-text">Lancement et réception racleur</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <div class="comp-text">Démarrage machines tournantes</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div class="comp-text">Suivi paramètres puits & process</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <div class="comp-text">Mise à disposition maintenance</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+      </div>
+      <div class="comp-text">Contrôle régulation & actionneurs</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="comp-text">Conduite DCS / Delta V</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="comp-text">Gestion équipements de surface</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="comp-text">Application des règles HSE</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <div class="comp-text">Assistance slick line & interventions puits</div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </div>
+      <div class="comp-text">Coordination équipes maintenance</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EXPÉRIENCES -->
+<div id="experiences" class="section-full section-alt">
+  <div class="inner">
+    <div class="section-title">Expériences professionnelles</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-inner">
+          <div class="tl-header">
+            <div class="tl-role">Opérateur de Production</div>
+            <div class="tl-period">Avr. 2023 — Aujourd'hui</div>
+          </div>
+          <div class="tl-company">EMTP</div>
+          <div class="tl-site">ASSALA / Atora</div>
+          <div class="tl-desc">Opérations de production, gestion et contrôle des produits chimiques sur les puits.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-inner">
+          <div class="tl-header">
+            <div class="tl-role">Assistant Opérateur — Consoliste intérimaire</div>
+            <div class="tl-period">Oct. 2017 — Avr. 2023</div>
+          </div>
+          <div class="tl-company">GEOTECHNIC</div>
+          <div class="tl-site">PERENCO / ASSALA – Atora</div>
+          <div class="tl-desc">Opérations de production, fonctions de consoliste intérimaire, suivi des paramètres process pendant plus de 5 ans.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-inner">
+          <div class="tl-header">
+            <div class="tl-role">Mécanicien — Échange turbines Solar</div>
+            <div class="tl-period">Jan. — Mars 2017</div>
+          </div>
+          <div class="tl-company">PSG</div>
+          <div class="tl-site">TOTAL GABON / Coucal, Grondin</div>
+          <div class="tl-desc">Échange standard et remise en service des turbines Solar.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-inner">
+          <div class="tl-header">
+            <div class="tl-role">Mécanicien — Maintenance grands intervalles</div>
+            <div class="tl-period">Avr. — Août 2016</div>
+          </div>
+          <div class="tl-company">DIETSMANN</div>
+          <div class="tl-site">TOTAL GABON / Torpille, PG2</div>
+          <div class="tl-desc">Maintenance 20 000 h des moteurs CAT G3516 et compresseurs ARIEL.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-inner">
+          <div class="tl-header">
+            <div class="tl-role">Stagiaire Mécanicien</div>
+            <div class="tl-period">2015</div>
+          </div>
+          <div class="tl-company">PERENCO</div>
+          <div class="tl-site">Rembokotto / Ganga</div>
+          <div class="tl-desc">Maintenance des pompes centrifuges et compresseurs Atlas Copco.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-inner">
+          <div class="tl-header">
+            <div class="tl-role">Stagiaire Mécanicien — Atelier naval</div>
+            <div class="tl-period">Août — Sept. 2013</div>
+          </div>
+          <div class="tl-company">ROBERT MARINE SERVICES</div>
+          <div class="tl-site">Atelier / Navires</div>
+          <div class="tl-desc">Alignement d'arbres et maintenance des moteurs marins BAUDOUIN.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS + LANGUES + CERTS -->
+<div id="skills" class="section">
+  <div class="two-col">
+
+    <div>
+      <div class="section-title">Maîtrise technique</div>
+      <div class="skill-list">
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Opérations de production</span><span class="skill-pct">95%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-pct="95"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Sécurité HSE</span><span class="skill-pct">92%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-pct="92"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Gestion produits chimiques</span><span class="skill-pct">90%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-pct="90"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Maintenance mécanique</span><span class="skill-pct">85%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-pct="85"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">DCS / Delta V</span><span class="skill-pct">80%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-pct="80"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-top"><span class="skill-name">Word / Excel</span><span class="skill-pct">75%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-pct="75"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Langues</div>
+      <div class="lang-grid">
+        <div class="lang-card">
+          <div class="lang-name">Français</div>
+          <div class="lang-level">Langue maternelle</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Anglais</div>
+          <div class="lang-level">Très bon niveau</div>
+        </div>
+      </div>
+
+      <div class="section-title">Certifications</div>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div class="cert-text">Attestation opérateur console</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="cert-text">EPI — Équipier première intervention</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="cert-text">ESI — Équipier seconde intervention</div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="cert-text">Croix-Rouge premiers secours</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FORMATION -->
+<div id="formation" class="section-full section-alt">
+  <div class="inner">
+    <div class="section-title">Formations</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">2015</div>
+        <div class="edu-title">DTS — Diplôme de Technicien Supérieur en Maintenance Mécanique Industrielle</div>
+        <div class="edu-school">CSP — Centre de Spécialisation Professionnelle et de Perfectionnement</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2014</div>
+        <div class="edu-title">BT MMD — Brevet de Technicien Maintenance Moteur Diesel</div>
+        <div class="edu-school">Lycée Technique Jean Fidèle OTANDO (LTJFO)</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <div class="section-title">Loisirs</div>
+      <div class="loisir-grid">
+        <div class="loisir-tag">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M12 2v20M2 12h20"/></svg>
+          Rugby
+        </div>
+        <div class="loisir-tag">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          Musculation
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <div class="footer-left">
+    <div class="footer-name">Kosso Lionel</div>
+    <div class="footer-contact">062 413 301 &nbsp;·&nbsp; 077 059 421 &nbsp;·&nbsp; Gabon</div>
+    <div class="footer-copy">Opérateur de Production — 8 ans d'expérience</div>
+  </div>
+  <div class="footer-links">
+    <a href="javascript:window.print()">Imprimer</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('#skills').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
